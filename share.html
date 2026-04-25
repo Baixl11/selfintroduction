@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="白新龙个人信息介绍网页，聚焦 AI 产品落地、取证分析场景创新与全流程产品管理能力。"
+    />
+    <title>白新龙 | AI 产品经理</title>
+    <style>
+      :root {
+        --bg: #f5f5f7;
+        --surface: rgba(255, 255, 255, 0.72);
+        --surface-strong: rgba(255, 255, 255, 0.92);
+        --text: #1d1d1f;
+        --muted: #6e6e73;
+        --line: rgba(29, 29, 31, 0.08);
+        --accent: #0071e3;
+        --accent-soft: rgba(0, 113, 227, 0.12);
+        --shadow: 0 24px 80px rgba(15, 23, 42, 0.08);
+        --radius-xl: 32px;
+        --radius-lg: 24px;
+        --radius-md: 18px;
+        --max-width: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "SF Pro Display", "SF Pro Text", "PingFang SC", "Avenir Next",
+          -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(0, 113, 227, 0.14), transparent 32%),
+          radial-gradient(circle at 85% 12%, rgba(255, 94, 58, 0.12), transparent 24%),
+          linear-gradient(180deg, #fbfbfd 0%, #f2f2f4 100%);
+        min-height: 100vh;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent 45%),
+          radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.45), transparent 28%);
+        pointer-events: none;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      p,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+
+      .page-shell {
+        width: min(var(--max-width), calc(100% - 40px));
+        margin: 0 auto;
+        padding-bottom: 80px;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 16px;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 16px;
+        padding: 16px 22px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(24px);
+        box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #0a84ff, #54c7ec);
+        color: #fff;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 18px;
+      }
+
+      .nav a {
+        color: var(--muted);
+        font-size: 0.95rem;
+        transition: color 180ms ease;
+      }
+
+      .nav a:hover {
+        color: var(--text);
+      }
+
+      main {
+        display: grid;
+        gap: 28px;
+        padding-top: 28px;
+      }
+
+      .section,
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 38px;
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        border-radius: var(--radius-xl);
+        background: rgba(255, 255, 255, 0.62);
+        backdrop-filter: blur(24px);
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        padding-top: 46px;
+        background:
+          radial-gradient(circle at top left, rgba(10, 132, 255, 0.18), transparent 32%),
+          radial-gradient(circle at bottom right, rgba(255, 159, 10, 0.14), transparent 24%),
+          rgba(255, 255, 255, 0.64);
+      }
+
+      .eyebrow,
+      .section-tag,
+      .project-index,
+      .metric-label {
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow,
+      .section-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.45fr 0.95fr;
+        gap: 28px;
+        align-items: stretch;
+        margin-top: 18px;
+      }
+
+      .hero-copy {
+        display: grid;
+        gap: 20px;
+      }
+
+      .hero-kicker {
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.6rem, 8vw, 6.4rem);
+        line-height: 0.95;
+        letter-spacing: -0.06em;
+      }
+
+      .hero-subtitle {
+        max-width: 700px;
+        color: #2b2b2f;
+        font-size: clamp(1.2rem, 2vw, 1.6rem);
+        line-height: 1.6;
+      }
+
+      .hero-subtitle span {
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .hero-description {
+        max-width: 720px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.85;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 0 24px;
+        border-radius: 999px;
+        font-size: 0.98rem;
+        font-weight: 600;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          background 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, #0071e3, #0a84ff);
+        color: #fff;
+        box-shadow: 0 18px 34px rgba(0, 113, 227, 0.22);
+      }
+
+      .button-secondary {
+        border: 1px solid rgba(29, 29, 31, 0.08);
+        background: rgba(255, 255, 255, 0.88);
+      }
+
+      .hero-panel {
+        display: grid;
+        gap: 16px;
+      }
+
+      .metric-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .metric-card,
+      .hero-note,
+      .glass-card,
+      .highlight-card,
+      .project-card,
+      .strength-card,
+      .education-card,
+      .contact-card {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        backdrop-filter: blur(18px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      }
+
+      .metric-card,
+      .hero-note,
+      .glass-card,
+      .highlight-card,
+      .project-card,
+      .strength-card,
+      .education-card,
+      .contact-card {
+        border-radius: var(--radius-lg);
+      }
+
+      .metric-card,
+      .hero-note {
+        padding: 24px;
+      }
+
+      .metric-card strong {
+        display: block;
+        margin-top: 8px;
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+
+      .metric-card p,
+      .hero-note p {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .hero-note span {
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .section {
+        display: grid;
+        gap: 26px;
+      }
+
+      .section-header {
+        display: grid;
+        gap: 12px;
+      }
+
+      .section-header h2 {
+        max-width: 900px;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+      }
+
+      .intro-grid,
+      .highlight-grid,
+      .strength-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .glass-card,
+      .highlight-card,
+      .strength-card {
+        padding: 26px;
+      }
+
+      .glass-card p,
+      .highlight-card p,
+      .strength-card p,
+      .project-card p,
+      .timeline-content p,
+      .education-card p,
+      .contact-card p {
+        color: var(--muted);
+        line-height: 1.85;
+      }
+
+      .highlight-card h3,
+      .strength-card h3,
+      .project-card h3,
+      .timeline-content h3,
+      .education-card h3,
+      .contact-card h2 {
+        margin-bottom: 10px;
+        font-size: 1.35rem;
+        letter-spacing: -0.03em;
+      }
+
+      .featured-project {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 24px;
+        padding: 28px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(248, 250, 252, 0.76)),
+          var(--surface);
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .project-card {
+        display: grid;
+        gap: 16px;
+        padding: 24px;
+      }
+
+      .project-index {
+        color: var(--accent);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .project-summary {
+        font-size: 1rem;
+      }
+
+      .project-points {
+        display: grid;
+        gap: 12px;
+      }
+
+      .project-points li {
+        position: relative;
+        padding-left: 16px;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .project-points li::before {
+        content: "";
+        position: absolute;
+        top: 0.8em;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #0a84ff, #54c7ec);
+        transform: translateY(-50%);
+      }
+
+      .project-metrics {
+        display: grid;
+        gap: 14px;
+      }
+
+      .stat-pill {
+        padding: 20px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(240, 244, 248, 0.84));
+        border: 1px solid rgba(29, 29, 31, 0.06);
+      }
+
+      .stat-pill span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .stat-pill strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 2.25rem;
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 16px;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 24px;
+        padding: 24px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .timeline-item:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .timeline-meta {
+        display: grid;
+        gap: 8px;
+      }
+
+      .timeline-meta span {
+        color: var(--accent);
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .timeline-meta strong {
+        font-size: 1.1rem;
+        line-height: 1.5;
+      }
+
+      .education-card {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        padding: 28px;
+      }
+
+      .tool-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .tool-list span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 0 16px;
+        border: 1px solid rgba(29, 29, 31, 0.08);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.88);
+        color: #3a3a3c;
+      }
+
+      .contact-card {
+        padding: 32px;
+        text-align: center;
+        background:
+          radial-gradient(circle at top, rgba(0, 113, 227, 0.12), transparent 34%),
+          rgba(255, 255, 255, 0.78);
+      }
+
+      .contact-card h2 {
+        max-width: 900px;
+        margin: 10px auto 14px;
+        font-size: clamp(2rem, 3.8vw, 3.4rem);
+        line-height: 1.15;
+        letter-spacing: -0.05em;
+      }
+
+      .contact-card p {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      .contact-items {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      .contact-items a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--surface-strong);
+        border: 1px solid rgba(29, 29, 31, 0.08);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 700ms ease,
+          transform 700ms ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1080px) {
+        .hero-grid,
+        .featured-project,
+        .timeline-item,
+        .education-card {
+          grid-template-columns: 1fr;
+        }
+
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .page-shell {
+          width: min(var(--max-width), calc(100% - 24px));
+        }
+
+        .site-header {
+          position: static;
+          margin-top: 12px;
+          padding: 18px;
+          border-radius: 28px;
+        }
+
+        .nav {
+          gap: 12px 16px;
+        }
+
+        .section,
+        .hero {
+          padding: 28px 22px;
+        }
+
+        .intro-grid,
+        .highlight-grid,
+        .strength-grid,
+        .metric-row {
+          grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+          font-size: clamp(3rem, 18vw, 4.5rem);
+        }
+
+        .section-header h2,
+        .contact-card h2 {
+          font-size: clamp(1.8rem, 8vw, 2.8rem);
+        }
+      }
+
+      @media (max-width: 560px) {
+        .nav {
+          display: none;
+        }
+
+        .section,
+        .hero,
+        .contact-card,
+        .education-card,
+        .project-card,
+        .glass-card,
+        .highlight-card,
+        .strength-card,
+        .metric-card,
+        .hero-note {
+          border-radius: 22px;
+        }
+
+        .button,
+        .contact-items a {
+          width: 100%;
+        }
+
+        .hero-actions,
+        .contact-items {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top">BXL</a>
+        <nav class="nav">
+          <a href="#about">个人简介</a>
+          <a href="#projects">代表项目</a>
+          <a href="#strengths">核心优势</a>
+          <a href="#career">经历教育</a>
+          <a href="#contact">联系我</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero reveal">
+          <div class="eyebrow">AI Product Manager</div>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="hero-kicker">把 AI 能力变成真实业务结果</p>
+              <h1>白新龙</h1>
+              <p class="hero-subtitle">
+                聚焦司法取证、网络安全与智能分析场景的产品经理，
+                擅长从需求洞察、方案设计到跨团队推进，完成
+                <span>AI 场景定义、产品化落地与规模化应用</span>。
+              </p>
+              <p class="hero-description">
+                过去 3 年，我持续推进 AI 与专业工具融合，主导设计
+                “专精小模型 + 通用大模型”产品架构，推动视频取证、APP
+                智能分析等复杂场景完成从 0 到 1 的产品突破，并带来效率提升、
+                用户增长和行业落地成果。
+              </p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#projects">查看代表项目</a>
+                <a class="button button-secondary" href="#contact">联系交流</a>
+              </div>
+            </div>
+
+            <div class="hero-panel">
+              <div class="metric-card metric-large">
+                <span class="metric-label">AI 场景覆盖</span>
+                <strong>80%+</strong>
+                <p>在视频取证与智能分析等关键流程中实现大规模能力落地。</p>
+              </div>
+              <div class="metric-row">
+                <div class="metric-card">
+                  <span class="metric-label">产品经验</span>
+                  <strong>3 年</strong>
+                  <p>面向司法、网安、汽车取证与应用安全等场景。</p>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">效率提升</span>
+                  <strong>60%</strong>
+                  <p>推动视频关键信息提取等高价值流程显著提效。</p>
+                </div>
+              </div>
+              <div class="hero-note">
+                <span>当前方向</span>
+                <p>AI 产品化、复杂行业工具设计、专业场景智能工作流重构</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="section intro reveal">
+          <div class="section-header">
+            <span class="section-tag">About</span>
+            <h2>不仅做需求管理，更擅长把复杂能力落地成可用产品。</h2>
+          </div>
+          <div class="intro-grid">
+            <article class="glass-card">
+              <p>
+                我是一名偏结果导向的产品经理，长期服务于专业度高、门槛高、协同复杂的行业软件场景。
+                在工作中，我更关注产品是否真正解决问题，是否能以合理路径完成交付，并最终形成规模化价值。
+              </p>
+            </article>
+            <article class="glass-card">
+              <p>
+                相比传统产品工作，我在 AI 方向上有更强的实践意识与落地经验，能把模型能力、业务流程、
+                取证逻辑与用户操作路径串成一体，推动技术方案成为真正能被一线用户采用的产品能力。
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section capability reveal">
+          <div class="section-header">
+            <span class="section-tag">Highlights</span>
+            <h2>核心标签</h2>
+          </div>
+          <div class="highlight-grid">
+            <article class="highlight-card">
+              <h3>AI 产品化实践</h3>
+              <p>
+                擅长识别高价值 AI 场景，完成能力拆解、技术方案协同、功能设计与交付闭环，
+                让模型能力真正进入业务主流程。
+              </p>
+            </article>
+            <article class="highlight-card">
+              <h3>0-1 产品规划</h3>
+              <p>
+                能从市场机会、用户痛点、竞品差异与技术边界出发，快速搭建产品定位、
+                原型方案与 PRD 体系。
+              </p>
+            </article>
+            <article class="highlight-card">
+              <h3>复杂项目推进</h3>
+              <p>
+                适应跨研发、算法、测试、取证专家、业务团队的协同环境，推动高难度项目按节奏落地。
+              </p>
+            </article>
+            <article class="highlight-card">
+              <h3>行业洞察转化</h3>
+              <p>
+                习惯通过用户访谈、场景拆解与数据复盘，把行业知识沉淀为产品规则、流程和可复用能力。
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="projects" class="section reveal">
+          <div class="section-header">
+            <span class="section-tag">Projects</span>
+            <h2>代表项目</h2>
+          </div>
+
+          <article class="project-card featured-project">
+            <div class="project-copy">
+              <p class="project-index">01</p>
+              <h3>弘连视频取证工具</h3>
+              <p class="project-summary">
+                面向执法与司法机构的视频取证场景，主导产品从定位、架构到核心流程设计，
+                打造行业内率先融合视频恢复、智能修复与内容分析的一体化取证工具。
+              </p>
+              <ul class="project-points">
+                <li>主导提出“恢复 - 修复 - 分析”一体化产品框架，完成 0-1 定义。</li>
+                <li>设计“专精小模型 + 通用大模型”双引擎方案，推动 AI 深度融入关键场景。</li>
+                <li>协同研发、测试与法证团队，3 个月完成从需求到上线的全流程落地。</li>
+              </ul>
+            </div>
+            <div class="project-metrics">
+              <div class="stat-pill">
+                <span>独立用户</span>
+                <strong>480+</strong>
+              </div>
+              <div class="stat-pill">
+                <span>累计使用</span>
+                <strong>3000+</strong>
+              </div>
+              <div class="stat-pill">
+                <span>提取效率</span>
+                <strong>+60%</strong>
+              </div>
+            </div>
+          </article>
+
+          <div class="project-grid">
+            <article class="project-card">
+              <p class="project-index">02</p>
+              <h3>雷电 APP 智能分析</h3>
+              <p>
+                围绕 APK、XAPK、URL 与小程序的电子取证分析需求，设计
+                “脚本化分析 + 大模型智能解读”双轨体系，降低复杂工具使用门槛。
+              </p>
+              <ul class="project-points">
+                <li>搭建动态分析与 AI 研判一体化平台定位。</li>
+                <li>推动 AI 能力覆盖核心分析场景达 60%。</li>
+                <li>关键案件线索分析效率提升约 35%。</li>
+              </ul>
+            </article>
+
+            <article class="project-card">
+              <p class="project-index">03</p>
+              <h3>雷电汽车取证</h3>
+              <p>
+                面向交通事故责任判定，规划支持十余类数据源的一体化取证分析产品，
+                构建“采集 - 解析 - 关联分析 - 报告生成”闭环流程。
+              </p>
+              <ul class="project-points">
+                <li>覆盖 EDR、VDR、T-Box、行车记录仪、车机与手机 APP 等多源数据。</li>
+                <li>推动自动生成车速、刹车、轨迹等可视化报告。</li>
+                <li>落地专业用户超 300 家，平均取证效率提升约 50%。</li>
+              </ul>
+            </article>
+
+            <article class="project-card">
+              <p class="project-index">04</p>
+              <h3>灵脉 SAST</h3>
+              <p>
+                在产品助理实习阶段参与从 0 到 1 规划静态应用安全平台，完成竞品分析、
+                产品定位、高保真原型与 PRD 输出，并推进 MVP 发布。
+              </p>
+              <ul class="project-points">
+                <li>输出差异化路径，明确“精准检测 + 研发友好”核心策略。</li>
+                <li>推动检测引擎与规则库方案评审及跨部门协同。</li>
+                <li>以双周敏捷节奏保证 3 个月完成 MVP 内测版本。</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="strengths" class="section reveal">
+          <div class="section-header">
+            <span class="section-tag">Strengths</span>
+            <h2>个人能力与优势</h2>
+          </div>
+          <div class="strength-grid">
+            <article class="strength-card">
+              <h3>AI 场景识别与落地能力</h3>
+              <p>
+                能准确判断哪些业务节点值得引入 AI，哪些能力适合通过小模型、大模型或规则系统协同实现，
+                并将技术可能性转化为用户可感知、可验证、可迭代的产品能力。
+              </p>
+            </article>
+            <article class="strength-card">
+              <h3>产品全生命周期管理</h3>
+              <p>
+                从概念提出、需求分析、原型设计、PRD 输出，到项目管理、上线验收和后续迭代，
+                都有完整实践经验，适合承担复杂产品的 owner 角色。
+              </p>
+            </article>
+            <article class="strength-card">
+              <h3>跨部门沟通与项目推进</h3>
+              <p>
+                善于在算法、研发、测试、行业专家与业务团队之间建立统一目标和语言体系，
+                将复杂问题拆分成可执行路径，保障关键项目按节奏推进。
+              </p>
+            </article>
+            <article class="strength-card">
+              <h3>业务理解与表达能力</h3>
+              <p>
+                能够把专业术语、复杂流程与技术能力转译成用户价值与产品方案，
+                在面向客户、团队和管理层时都保持清晰表达与结果导向。
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="career" class="section reveal">
+          <div class="section-header">
+            <span class="section-tag">Career</span>
+            <h2>工作经历与教育背景</h2>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span>2023.09 - 至今</span>
+                <strong>上海弘连网路科技有限公司</strong>
+              </div>
+              <div class="timeline-content">
+                <h3>产品经理</h3>
+                <p>
+                  负责视频取证工具、APP 智能分析、汽车取证等多个产品方向，
+                  重点推进 AI 场景规划、产品架构设计、原型与 PRD 输出，以及关键项目交付。
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span>2022.11 - 2023.04</span>
+                <strong>北京安普诺科技有限公司</strong>
+              </div>
+              <div class="timeline-content">
+                <h3>产品助理（实习）</h3>
+                <p>
+                  参与灵脉 SAST 从 0 到 1 的产品规划与方案推进，负责竞品分析、原型设计、
+                  PRD 编写与跨部门协同。
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span>2021.06 - 2021.09</span>
+                <strong>上海蔚来汽车有限公司</strong>
+              </div>
+              <div class="timeline-content">
+                <h3>顾问助理（实习）</h3>
+                <p>
+                  负责车型讲解、用户接待、需求洞察与竞品研究，积累了一线用户沟通、
+                  价值表达和市场分析经验。
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="education-card">
+            <div>
+              <span class="section-tag">Education</span>
+              <h3>上海工程技术大学</h3>
+              <p>信息管理与信息系统 本科</p>
+              <p>2019.09 - 2023.06</p>
+            </div>
+            <div>
+              <span class="section-tag">Awards</span>
+              <p>国家励志奖学金</p>
+              <p>院优秀奖学金</p>
+              <p>全国大学生创新创业大赛三等奖</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section toolbox reveal">
+          <div class="section-header">
+            <span class="section-tag">Toolkit</span>
+            <h2>工具与方法</h2>
+          </div>
+          <div class="tool-list">
+            <span>Figma</span>
+            <span>Axure</span>
+            <span>PRD</span>
+            <span>竞品分析</span>
+            <span>需求拆解</span>
+            <span>敏捷协作</span>
+            <span>Word</span>
+            <span>PPT</span>
+            <span>Excel</span>
+            <span>用户访谈</span>
+            <span>产品原型</span>
+            <span>场景建模</span>
+          </div>
+        </section>
+
+        <section id="contact" class="section contact reveal">
+          <div class="contact-card">
+            <span class="section-tag">Contact</span>
+            <h2>如果你在寻找一位懂业务、懂落地、也懂 AI 应用场景的产品经理。</h2>
+            <p>
+              我希望参与更具挑战性的 AI 产品实践，与优秀团队一起把复杂能力打磨成真正可用的产品。
+            </p>
+            <div class="contact-items">
+              <a href="tel:18336549308">18336549308</a>
+              <a href="mailto:2013158993@qq.com">2013158993@qq.com</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.18,
+          rootMargin: "0px 0px -40px 0px",
+        }
+      );
+
+      document.querySelectorAll(".reveal").forEach((section, index) => {
+        section.style.transitionDelay = `${Math.min(index * 60, 240)}ms`;
+        observer.observe(section);
+      });
+    </script>
+  </body>
+</html>
