@@ -19,7 +19,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -305,6 +305,7 @@ main {
 .section {
   display: grid;
   gap: 26px;
+  scroll-margin-top: 96px;
 }
 
 .section-header {
@@ -367,7 +368,7 @@ main {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -536,16 +537,9 @@ main {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 700ms ease,
-    transform 700ms ease;
-}
-
-.reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+  transition: none;
 }
 
 @media (max-width: 1080px) {

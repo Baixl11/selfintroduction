@@ -24,15 +24,15 @@
         --radius-md: 18px;
         --max-width: 1180px;
       }
-
+      
       * {
         box-sizing: border-box;
       }
-
+      
       html {
-        scroll-behavior: smooth;
+        scroll-behavior: auto;
       }
-
+      
       body {
         margin: 0;
         font-family: "SF Pro Display", "SF Pro Text", "PingFang SC", "Avenir Next",
@@ -44,7 +44,7 @@
           linear-gradient(180deg, #fbfbfd 0%, #f2f2f4 100%);
         min-height: 100vh;
       }
-
+      
       body::before {
         content: "";
         position: fixed;
@@ -54,31 +54,31 @@
           radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.45), transparent 28%);
         pointer-events: none;
       }
-
+      
       a {
         color: inherit;
         text-decoration: none;
       }
-
+      
       ul {
         margin: 0;
         padding: 0;
         list-style: none;
       }
-
+      
       p,
       h1,
       h2,
       h3 {
         margin: 0;
       }
-
+      
       .page-shell {
         width: min(var(--max-width), calc(100% - 40px));
         margin: 0 auto;
         padding-bottom: 80px;
       }
-
+      
       .site-header {
         position: sticky;
         top: 16px;
@@ -95,7 +95,7 @@
         backdrop-filter: blur(24px);
         box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
       }
-
+      
       .brand {
         display: inline-flex;
         align-items: center;
@@ -109,30 +109,30 @@
         font-weight: 700;
         letter-spacing: 0.08em;
       }
-
+      
       .nav {
         display: flex;
         flex-wrap: wrap;
         justify-content: flex-end;
         gap: 18px;
       }
-
+      
       .nav a {
         color: var(--muted);
         font-size: 0.95rem;
         transition: color 180ms ease;
       }
-
+      
       .nav a:hover {
         color: var(--text);
       }
-
+      
       main {
         display: grid;
         gap: 28px;
         padding-top: 28px;
       }
-
+      
       .section,
       .hero {
         position: relative;
@@ -144,7 +144,7 @@
         backdrop-filter: blur(24px);
         box-shadow: var(--shadow);
       }
-
+      
       .hero {
         padding-top: 46px;
         background:
@@ -152,7 +152,7 @@
           radial-gradient(circle at bottom right, rgba(255, 159, 10, 0.14), transparent 24%),
           rgba(255, 255, 255, 0.64);
       }
-
+      
       .eyebrow,
       .section-tag,
       .project-index,
@@ -160,7 +160,7 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
       }
-
+      
       .eyebrow,
       .section-tag {
         display: inline-flex;
@@ -170,7 +170,7 @@
         font-size: 0.78rem;
         font-weight: 700;
       }
-
+      
       .hero-grid {
         display: grid;
         grid-template-columns: 1.45fr 0.95fr;
@@ -178,48 +178,48 @@
         align-items: stretch;
         margin-top: 18px;
       }
-
+      
       .hero-copy {
         display: grid;
         gap: 20px;
       }
-
+      
       .hero-kicker {
         color: var(--muted);
         font-size: 1rem;
       }
-
+      
       .hero h1 {
         font-size: clamp(3.6rem, 8vw, 6.4rem);
         line-height: 0.95;
         letter-spacing: -0.06em;
       }
-
+      
       .hero-subtitle {
         max-width: 700px;
         color: #2b2b2f;
         font-size: clamp(1.2rem, 2vw, 1.6rem);
         line-height: 1.6;
       }
-
+      
       .hero-subtitle span {
         color: var(--accent);
         font-weight: 700;
       }
-
+      
       .hero-description {
         max-width: 720px;
         color: var(--muted);
         font-size: 1.05rem;
         line-height: 1.85;
       }
-
+      
       .hero-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
       }
-
+      
       .button {
         display: inline-flex;
         align-items: center;
@@ -234,33 +234,33 @@
           box-shadow 180ms ease,
           background 180ms ease;
       }
-
+      
       .button:hover {
         transform: translateY(-2px);
       }
-
+      
       .button-primary {
         background: linear-gradient(135deg, #0071e3, #0a84ff);
         color: #fff;
         box-shadow: 0 18px 34px rgba(0, 113, 227, 0.22);
       }
-
+      
       .button-secondary {
         border: 1px solid rgba(29, 29, 31, 0.08);
         background: rgba(255, 255, 255, 0.88);
       }
-
+      
       .hero-panel {
         display: grid;
         gap: 16px;
       }
-
+      
       .metric-row {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
       }
-
+      
       .metric-card,
       .hero-note,
       .glass-card,
@@ -274,7 +274,7 @@
         backdrop-filter: blur(18px);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
       }
-
+      
       .metric-card,
       .hero-note,
       .glass-card,
@@ -285,12 +285,12 @@
       .contact-card {
         border-radius: var(--radius-lg);
       }
-
+      
       .metric-card,
       .hero-note {
         padding: 24px;
       }
-
+      
       .metric-card strong {
         display: block;
         margin-top: 8px;
@@ -298,7 +298,7 @@
         line-height: 1;
         letter-spacing: -0.05em;
       }
-
+      
       .metric-card p,
       .hero-note p {
         margin-top: 12px;
@@ -306,30 +306,31 @@
         font-size: 0.95rem;
         line-height: 1.7;
       }
-
+      
       .hero-note span {
         color: var(--accent);
         font-size: 0.85rem;
         font-weight: 700;
       }
-
+      
       .section {
         display: grid;
         gap: 26px;
+        scroll-margin-top: 96px;
       }
-
+      
       .section-header {
         display: grid;
         gap: 12px;
       }
-
+      
       .section-header h2 {
         max-width: 900px;
         font-size: clamp(2rem, 4vw, 3.5rem);
         line-height: 1.08;
         letter-spacing: -0.05em;
       }
-
+      
       .intro-grid,
       .highlight-grid,
       .strength-grid {
@@ -337,13 +338,13 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
       }
-
+      
       .glass-card,
       .highlight-card,
       .strength-card {
         padding: 26px;
       }
-
+      
       .glass-card p,
       .highlight-card p,
       .strength-card p,
@@ -354,7 +355,7 @@
         color: var(--muted);
         line-height: 1.85;
       }
-
+      
       .highlight-card h3,
       .strength-card h3,
       .project-card h3,
@@ -365,7 +366,7 @@
         font-size: 1.35rem;
         letter-spacing: -0.03em;
       }
-
+      
       .featured-project {
         display: grid;
         grid-template-columns: 1.3fr 0.7fr;
@@ -375,41 +376,41 @@
           linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(248, 250, 252, 0.76)),
           var(--surface);
       }
-
+      
       .project-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
       }
-
+      
       .project-card {
         display: grid;
         gap: 16px;
         padding: 24px;
       }
-
+      
       .project-index {
         color: var(--accent);
         font-size: 0.82rem;
         font-weight: 700;
       }
-
+      
       .project-summary {
         font-size: 1rem;
       }
-
+      
       .project-points {
         display: grid;
         gap: 12px;
       }
-
+      
       .project-points li {
         position: relative;
         padding-left: 16px;
         color: var(--muted);
         line-height: 1.75;
       }
-
+      
       .project-points li::before {
         content: "";
         position: absolute;
@@ -421,25 +422,25 @@
         background: linear-gradient(135deg, #0a84ff, #54c7ec);
         transform: translateY(-50%);
       }
-
+      
       .project-metrics {
         display: grid;
         gap: 14px;
       }
-
+      
       .stat-pill {
         padding: 20px;
         border-radius: 22px;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(240, 244, 248, 0.84));
         border: 1px solid rgba(29, 29, 31, 0.06);
       }
-
+      
       .stat-pill span {
         display: block;
         color: var(--muted);
         font-size: 0.9rem;
       }
-
+      
       .stat-pill strong {
         display: block;
         margin-top: 8px;
@@ -447,12 +448,12 @@
         line-height: 1;
         letter-spacing: -0.05em;
       }
-
+      
       .timeline {
         display: grid;
         gap: 16px;
       }
-
+      
       .timeline-item {
         display: grid;
         grid-template-columns: 280px 1fr;
@@ -460,41 +461,41 @@
         padding: 24px 0;
         border-top: 1px solid var(--line);
       }
-
+      
       .timeline-item:first-child {
         border-top: 0;
         padding-top: 0;
       }
-
+      
       .timeline-meta {
         display: grid;
         gap: 8px;
       }
-
+      
       .timeline-meta span {
         color: var(--accent);
         font-size: 0.9rem;
         font-weight: 600;
       }
-
+      
       .timeline-meta strong {
         font-size: 1.1rem;
         line-height: 1.5;
       }
-
+      
       .education-card {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
         padding: 28px;
       }
-
+      
       .tool-list {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
       }
-
+      
       .tool-list span {
         display: inline-flex;
         align-items: center;
@@ -505,7 +506,7 @@
         background: rgba(255, 255, 255, 0.88);
         color: #3a3a3c;
       }
-
+      
       .contact-card {
         padding: 32px;
         text-align: center;
@@ -513,7 +514,7 @@
           radial-gradient(circle at top, rgba(0, 113, 227, 0.12), transparent 34%),
           rgba(255, 255, 255, 0.78);
       }
-
+      
       .contact-card h2 {
         max-width: 900px;
         margin: 10px auto 14px;
@@ -521,12 +522,12 @@
         line-height: 1.15;
         letter-spacing: -0.05em;
       }
-
+      
       .contact-card p {
         max-width: 760px;
         margin: 0 auto;
       }
-
+      
       .contact-items {
         display: flex;
         flex-wrap: wrap;
@@ -534,7 +535,7 @@
         gap: 16px;
         margin-top: 28px;
       }
-
+      
       .contact-items a {
         display: inline-flex;
         align-items: center;
@@ -545,20 +546,13 @@
         background: var(--surface-strong);
         border: 1px solid rgba(29, 29, 31, 0.08);
       }
-
+      
       .reveal {
-        opacity: 0;
-        transform: translateY(28px);
-        transition:
-          opacity 700ms ease,
-          transform 700ms ease;
-      }
-
-      .reveal.is-visible {
         opacity: 1;
         transform: translateY(0);
+        transition: none;
       }
-
+      
       @media (max-width: 1080px) {
         .hero-grid,
         .featured-project,
@@ -566,55 +560,55 @@
         .education-card {
           grid-template-columns: 1fr;
         }
-
+      
         .project-grid {
           grid-template-columns: 1fr;
         }
       }
-
+      
       @media (max-width: 860px) {
         .page-shell {
           width: min(var(--max-width), calc(100% - 24px));
         }
-
+      
         .site-header {
           position: static;
           margin-top: 12px;
           padding: 18px;
           border-radius: 28px;
         }
-
+      
         .nav {
           gap: 12px 16px;
         }
-
+      
         .section,
         .hero {
           padding: 28px 22px;
         }
-
+      
         .intro-grid,
         .highlight-grid,
         .strength-grid,
         .metric-row {
           grid-template-columns: 1fr;
         }
-
+      
         .hero h1 {
           font-size: clamp(3rem, 18vw, 4.5rem);
         }
-
+      
         .section-header h2,
         .contact-card h2 {
           font-size: clamp(1.8rem, 8vw, 2.8rem);
         }
       }
-
+      
       @media (max-width: 560px) {
         .nav {
           display: none;
         }
-
+      
         .section,
         .hero,
         .contact-card,
@@ -627,17 +621,18 @@
         .hero-note {
           border-radius: 22px;
         }
-
+      
         .button,
         .contact-items a {
           width: 100%;
         }
-
+      
         .hero-actions,
         .contact-items {
           flex-direction: column;
         }
       }
+      
     </style>
   </head>
   <body>
@@ -759,7 +754,7 @@
           </div>
         </section>
 
-        <section id="projects" class="section reveal">
+        <section id="projects" class="section">
           <div class="section-header">
             <span class="section-tag">Projects</span>
             <h2>代表项目</h2>
@@ -824,6 +819,33 @@
               </ul>
             </article>
 
+            <article class="project-card">
+              <p class="project-index">04</p>
+              <h3>Job Agent 求职匹配助手</h3>
+              <p>
+                围绕求职投递前的岗位匹配判断，设计并实现本地 AI Agent，
+                读取 JD 与简历后输出匹配分、证据句、简历改写建议和面试准备问题。
+              </p>
+              <ul class="project-points">
+                <li>串联 JD/简历输入、要求提取、证据匹配、简历改写和报告导出流程。</li>
+                <li>支持 TXT、MD、PDF、截图 OCR 与 macOS 文本包等真实材料输入。</li>
+                <li>真实中文样例匹配分达 95/100，并用 41 个 unittest 覆盖核心流程。</li>
+              </ul>
+            </article>
+
+            <article class="project-card">
+              <p class="project-index">05</p>
+              <h3>TaskNest 桌面任务便签</h3>
+              <p>
+                面向 macOS 桌面工作流，设计并实现任务管理工具，将系统规划任务的主窗口与
+                低打扰桌面便签结合，帮助用户在日/周/月节奏中保持执行焦点。
+              </p>
+              <ul class="project-points">
+                <li>设计主窗口 + 桌面便签双入口，兼顾任务整理与执行期提醒。</li>
+                <li>按本日、周、月组织任务，统一 TaskStore 同步主窗口和便签状态。</li>
+                <li>完成本地 JSON 持久化、损坏文件备份和 8 个核心行为测试。</li>
+              </ul>
+            </article>
           </div>
         </section>
 
@@ -967,25 +989,10 @@
     </div>
 
     <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.18,
-          rootMargin: "0px 0px -40px 0px",
-        }
-      );
-
-      document.querySelectorAll(".reveal").forEach((section, index) => {
-        section.style.transitionDelay = `${Math.min(index * 60, 240)}ms`;
-        observer.observe(section);
+      document.querySelectorAll(".reveal").forEach((section) => {
+        section.classList.add("is-visible");
       });
+      
     </script>
   </body>
 </html>
