@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+branch="$(git branch --show-current)"
+if [[ "$branch" != "main" ]]; then
+  exit 0
+fi
+
+if [[ "${PORTFOLIO_AUTO_SYNC:-1}" == "0" ]]; then
+  exit 0
+fi
+
+if ! npm run sync:pages; then
+  echo "[auto-sync] GitHub Pages sync failed. Run npm run sync:pages after fixing the issue." >&2
+fi

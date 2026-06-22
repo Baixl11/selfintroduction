@@ -3,6 +3,8 @@
   "scripts": {
     "test": "npm run test:readability",
     "test:readability": "node scripts/readability-check.js",
-    "test:visual": "node scripts/visual-check.js"
+    "test:visual": "node scripts/visual-check.js",
+    "sync:pages": "bash scripts/sync-pages.sh",
+    "install:auto-sync": "git config core.hooksPath .githooks"
   }
 }
