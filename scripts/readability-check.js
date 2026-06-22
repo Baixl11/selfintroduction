@@ -120,9 +120,12 @@ function checkUnifiedProjectGrid(file, html) {
     "雷电汽车取证",
     "Job Agent 求职匹配助手",
     "TaskNest 桌面任务便签",
+    "Desktop Pet 桌面互动宠物",
+    "Electron、React 与 Three.js",
     "95/100",
     "41 个",
     "8 个",
+    "5 个线稿宠物",
   ];
 
   requiredText.forEach((text) => {
@@ -144,12 +147,12 @@ function checkUnifiedProjectGrid(file, html) {
   }
 
   const ordinaryCardCount = (projectGridMatch[1].match(/<article class="project-card">/g) || []).length;
-  if (ordinaryCardCount !== 4) {
-    errors.push(`${file}: expected 4 ordinary project cards in .project-grid, found ${ordinaryCardCount}.`);
+  if (ordinaryCardCount !== 5) {
+    errors.push(`${file}: expected 5 ordinary project cards in .project-grid, found ${ordinaryCardCount}.`);
   }
 
   const text = readableText(projectsMatch[1]);
-  if (text.length < 850) {
+  if (text.length < 1050) {
     errors.push(`${file}: #projects has too little readable text (${text.length} chars).`);
   }
 

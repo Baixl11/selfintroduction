@@ -389,6 +389,10 @@
         padding: 24px;
       }
       
+      .project-grid .project-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+      
       .project-index {
         color: var(--accent);
         font-size: 0.82rem;
@@ -563,6 +567,10 @@
       
         .project-grid {
           grid-template-columns: 1fr;
+        }
+      
+        .project-grid .project-card:last-child:nth-child(odd) {
+          grid-column: auto;
         }
       }
       
@@ -844,6 +852,20 @@
                 <li>设计主窗口 + 桌面便签双入口，兼顾任务整理与执行期提醒。</li>
                 <li>按本日、周、月组织任务，统一 TaskStore 同步主窗口和便签状态。</li>
                 <li>完成本地 JSON 持久化、损坏文件备份和 8 个核心行为测试。</li>
+              </ul>
+            </article>
+
+            <article class="project-card">
+              <p class="project-index">06</p>
+              <h3>Desktop Pet 桌面互动宠物</h3>
+              <p>
+                使用 Electron、React 与 Three.js 设计桌面宠物原型，让线稿宠物以透明悬浮窗口
+                住在桌面上，支持拖动、点击、悬停、抚摸互动和外观 DIY 设置。
+              </p>
+              <ul class="project-points">
+                <li>实现透明无边框置顶窗口、托盘控制、位置持久化和动态鼠标穿透。</li>
+                <li>支持 5 个线稿宠物角色，并为不同角色配置动作循环与气泡文案。</li>
+                <li>补齐中文设置页、实时预览、Windows 打包脚本和社媒展示素材。</li>
               </ul>
             </article>
           </div>

@@ -378,6 +378,10 @@ main {
   padding: 24px;
 }
 
+.project-grid .project-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .project-index {
   color: var(--accent);
   font-size: 0.82rem;
@@ -552,6 +556,10 @@ main {
 
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-grid .project-card:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
 

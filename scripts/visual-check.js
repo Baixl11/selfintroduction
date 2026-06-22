@@ -104,6 +104,7 @@ async function main() {
           text.includes("雷电汽车取证") &&
           text.includes("Job Agent 求职匹配助手") &&
           text.includes("TaskNest 桌面任务便签") &&
+          text.includes("Desktop Pet 桌面互动宠物") &&
           !text.includes("Personal Builds"),
       };
     });
@@ -124,8 +125,12 @@ async function main() {
       const taskNestCard = Array.from(document.querySelectorAll("#projects .project-card")).find((card) =>
         card.textContent.includes("TaskNest 桌面任务便签")
       );
+      const desktopPetCard = Array.from(document.querySelectorAll("#projects .project-card")).find((card) =>
+        card.textContent.includes("Desktop Pet 桌面互动宠物")
+      );
       const jobRect = jobAgentCard?.getBoundingClientRect();
       const taskRect = taskNestCard?.getBoundingClientRect();
+      const petRect = desktopPetCard?.getBoundingClientRect();
 
       return {
         scrollY: window.scrollY,
@@ -147,6 +152,14 @@ async function main() {
               bottom: taskRect.bottom,
               height: taskRect.height,
               width: taskRect.width,
+            }
+          : null,
+        petRect: petRect
+          ? {
+              top: petRect.top,
+              bottom: petRect.bottom,
+              height: petRect.height,
+              width: petRect.width,
             }
           : null,
       };
@@ -182,6 +195,14 @@ async function main() {
       throw new Error(`TaskNest card is not visible after scrolling: ${JSON.stringify(lowerResult.taskRect)}`);
     }
 
+    if (
+      !lowerResult.petRect ||
+      lowerResult.petRect.top > lowerResult.viewport.height ||
+      lowerResult.petRect.bottom < 0
+    ) {
+      throw new Error(`Desktop Pet card is not visible after scrolling: ${JSON.stringify(lowerResult.petRect)}`);
+    }
+
     const screenshotSize = fs.statSync(screenshotPath).size;
     if (screenshotSize < 50000) {
       throw new Error(`Visual screenshot looks blank or too small: ${screenshotSize} bytes.`);
@@ -204,6 +225,7 @@ async function main() {
           lowerScrollY: lowerResult.scrollY,
           jobRect: lowerResult.jobRect,
           taskRect: lowerResult.taskRect,
+          petRect: lowerResult.petRect,
         },
         null,
         2
