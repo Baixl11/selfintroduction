@@ -105,6 +105,7 @@ async function main() {
           text.includes("Job Agent 求职匹配助手") &&
           text.includes("TaskNest 桌面任务便签") &&
           text.includes("Desktop Pet 桌面互动宠物") &&
+          text.includes("Redbook Monitor 小红书账号监控") &&
           !text.includes("Personal Builds"),
       };
     });
@@ -113,24 +114,20 @@ async function main() {
 
     await page.evaluate(() => {
       const cards = Array.from(document.querySelectorAll("#projects .project-card"));
-      const jobAgentCard = cards.find((card) => card.textContent.includes("Job Agent 求职匹配助手"));
-      jobAgentCard?.scrollIntoView({ block: "center" });
+      const redbookCard = cards.find((card) => card.textContent.includes("Redbook Monitor 小红书账号监控"));
+      redbookCard?.scrollIntoView({ block: "center" });
     });
     await delay(300);
 
     const lowerResult = await page.evaluate(() => {
-      const jobAgentCard = Array.from(document.querySelectorAll("#projects .project-card")).find((card) =>
-        card.textContent.includes("Job Agent 求职匹配助手")
-      );
-      const taskNestCard = Array.from(document.querySelectorAll("#projects .project-card")).find((card) =>
-        card.textContent.includes("TaskNest 桌面任务便签")
-      );
       const desktopPetCard = Array.from(document.querySelectorAll("#projects .project-card")).find((card) =>
         card.textContent.includes("Desktop Pet 桌面互动宠物")
       );
-      const jobRect = jobAgentCard?.getBoundingClientRect();
-      const taskRect = taskNestCard?.getBoundingClientRect();
+      const redbookCard = Array.from(document.querySelectorAll("#projects .project-card")).find((card) =>
+        card.textContent.includes("Redbook Monitor 小红书账号监控")
+      );
       const petRect = desktopPetCard?.getBoundingClientRect();
+      const redbookRect = redbookCard?.getBoundingClientRect();
 
       return {
         scrollY: window.scrollY,
@@ -138,28 +135,20 @@ async function main() {
           width: window.innerWidth,
           height: window.innerHeight,
         },
-        jobRect: jobRect
-          ? {
-              top: jobRect.top,
-              bottom: jobRect.bottom,
-              height: jobRect.height,
-              width: jobRect.width,
-            }
-          : null,
-        taskRect: taskRect
-          ? {
-              top: taskRect.top,
-              bottom: taskRect.bottom,
-              height: taskRect.height,
-              width: taskRect.width,
-            }
-          : null,
         petRect: petRect
           ? {
               top: petRect.top,
               bottom: petRect.bottom,
               height: petRect.height,
               width: petRect.width,
+            }
+          : null,
+        redbookRect: redbookRect
+          ? {
+              top: redbookRect.top,
+              bottom: redbookRect.bottom,
+              height: redbookRect.height,
+              width: redbookRect.width,
             }
           : null,
       };
@@ -180,27 +169,19 @@ async function main() {
     }
 
     if (
-      !lowerResult.jobRect ||
-      lowerResult.jobRect.top > lowerResult.viewport.height ||
-      lowerResult.jobRect.bottom < 0
-    ) {
-      throw new Error(`Job Agent card is not visible after scrolling: ${JSON.stringify(lowerResult.jobRect)}`);
-    }
-
-    if (
-      !lowerResult.taskRect ||
-      lowerResult.taskRect.top > lowerResult.viewport.height ||
-      lowerResult.taskRect.bottom < 0
-    ) {
-      throw new Error(`TaskNest card is not visible after scrolling: ${JSON.stringify(lowerResult.taskRect)}`);
-    }
-
-    if (
       !lowerResult.petRect ||
       lowerResult.petRect.top > lowerResult.viewport.height ||
       lowerResult.petRect.bottom < 0
     ) {
       throw new Error(`Desktop Pet card is not visible after scrolling: ${JSON.stringify(lowerResult.petRect)}`);
+    }
+
+    if (
+      !lowerResult.redbookRect ||
+      lowerResult.redbookRect.top > lowerResult.viewport.height ||
+      lowerResult.redbookRect.bottom < 0
+    ) {
+      throw new Error(`Redbook Monitor card is not visible after scrolling: ${JSON.stringify(lowerResult.redbookRect)}`);
     }
 
     const screenshotSize = fs.statSync(screenshotPath).size;
@@ -223,9 +204,8 @@ async function main() {
           projectsRect: result.projectsRect,
           centerText: result.centerText,
           lowerScrollY: lowerResult.scrollY,
-          jobRect: lowerResult.jobRect,
-          taskRect: lowerResult.taskRect,
           petRect: lowerResult.petRect,
+          redbookRect: lowerResult.redbookRect,
         },
         null,
         2
